@@ -1,0 +1,318 @@
+/* ================================
+   Business Water Footprint – Styles
+   File: business.css
+   ================================ */
+
+/* ------ Reset & Theme ------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0e1a2a;
+  --bg-soft: #10243a;
+  --card: #0b2239;
+  --ink: #e8f3ff;
+  --muted: #b9d6ff;
+  --accent: #35a0ff;
+  --accent-2: #29d3ff;
+  --ring: rgba(53, 160, 255, 0.45);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 18px;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 800px at 80% -10%, #1e3856 0%, transparent 60%),
+    radial-gradient(1000px 700px at -10% 20%, #112b44 0%, transparent 55%),
+    linear-gradient(180deg, #08121f 0%, #0a1626 60%, #0a1523 100%);
+  line-height: 1.5;
+}
+
+/* ------ Page Header ------ */
+h1 {
+  margin: 24px auto 6px;
+  text-align: center;
+  letter-spacing: 0.6px;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.5vw + 0.6rem, 2.1rem);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#para1 p {
+  margin: 0 auto 22px;
+  max-width: 860px;
+  text-align: center;
+  color: var(--muted);
+  padding: 0 16px;
+}
+
+/* ------ Layout Shell ------ */
+.container {
+  max-width: 980px;
+  margin: 0 auto 48px;
+  padding: 0 16px;
+}
+
+.carousel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(53,160,255,0.06), rgba(41,211,255,0.04)) , var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ------ Slider Track & Slides ------ */
+.slider {
+  display: flex;
+  width: 100%;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(.22,.61,.36,1);
+}
+
+.slider > section {
+  min-width: 100%;
+  padding: clamp(16px, 2.5vw, 28px);
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.slider p {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: #eafbff;
+}
+
+/* ------ Question Blocks ------ */
+#question123,
+#question456,
+#question789,
+#question101112 {
+  display: grid;
+  gap: 18px;
+}
+
+#question1, #question2, #question3,
+#question4, #question5, #question6,
+#question7, #question8, #question9,
+#question10, #question11, #question12 {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ------ Radios & Inputs ------ */
+input[type="radio"] {
+  accent-color: var(--accent);
+  transform: translateY(1px);
+  margin-right: 8px;
+}
+
+label, input[type="radio"] + span {
+  cursor: pointer;
+}
+
+#question1 br,
+#question2 br,
+#question3 br,
+#question4 br,
+#question5 br,
+#question6 br,
+#question7 br,
+#question8 br,
+#question9 br,
+#question10 br,
+#question11 br,
+#question12 br {
+  line-height: 1.9;
+}
+
+/* Make the options breathe a bit */
+#question1 input,
+#question2 input,
+#question3 input,
+#question4 input,
+#question5 input,
+#question6 input,
+#question7 input,
+#question8 input,
+#question9 input,
+#question10 input,
+#question11 input,
+#question12 input {
+  margin: 6px 8px 6px 0;
+}
+
+/* ------ Submit Button ------ */
+#btn {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+#btn button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #06121f;
+  box-shadow: 0 8px 24px rgba(41,211,255,0.25);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+#btn button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(41,211,255,0.30);
+  filter: brightness(1.05);
+}
+
+#btn button:active {
+  transform: translateY(0);
+}
+
+/* ------ Controls (Arrows + Dots) ------ */
+.controls {
+  position: relative;
+  padding: 10px 44px 18px;
+}
+
+.controls .arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 160ms ease, transform 120ms ease, border-color 160ms ease;
+  backdrop-filter: blur(6px);
+}
+
+.controls .arrow.left  { left: 10px; }
+.controls .arrow.right { right: 10px; }
+
+.controls .arrow:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.16);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.controls .arrow:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+/* If you’re using <i class="material-icons"> inside, ensure it sits nicely */
+.controls .arrow i.material-icons {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.9;
+}
+
+/* Dots */
+.controls ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.controls ul li {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.28);
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.controls ul li.selected {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  transform: scale(1.18);
+}
+
+/* ------ Focus States (Accessibility) ------ */
+a:focus,
+button:focus,
+.controls .arrow:focus,
+input[type="radio"]:focus {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ------ Responsive Tweaks ------ */
+@media (max-width: 720px) {
+  .controls {
+    padding-bottom: 22px;
+  }
+
+  .controls .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  #btn {
+    justify-content: center;
+  }
+
+  #btn button {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* ------ Optional: Smooth slide hint when JS updates transform ------ */
+.carousel[data-sliding="true"] .slider {
+  transition: transform 420ms cubic-bezier(.2,.7,.2,1);
+}
+
+
+/* Result Box */
+#resultBox {
+  margin: 40px auto;
+  background: rgba(0, 0, 0, 0.7);
+  width: 60%;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  text-align: center;
+  display: none;
+}
+
+#resultBox h2 {
+  color: #f5deb3;
+  margin-bottom: 15px;
+}
+
+#resultBox p {
+  font-size: 22px;
+  color: #fff;
+  margin: 0;
+}

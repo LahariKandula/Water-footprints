@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Water Footprint Calculator</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="bussiness.css" type="text/css">
+ </head>
+<body>
+  <h1>BUSINESS WATER FOOTPRINT CALCULATOR</h1>
+  <div id="para1">
+    <p>Answer these 12 questions to calculate your business’s monthly water footprint</p>
+  </div>
+
+  <div class="container">
+    <div class="carousel">
+      <div class="slider">
+         <section>
+                  <div id="question1">
+                    <p>How many employees work in your company?</p>
+                    <input type="radio" name="employees" value="20"> Less than 20<br>
+                   <input type="radio" name="employees" value="100"> 20–100<br>
+                   <input type="radio" name="employees" value="300"> 100–500<br>
+                    <input type="radio" name="employees" value="600"> 500+<br>
+
+</div>
+                        <div id="question2">
+          <p>What type of business are you?</p>
+          <input type="radio" name="industry" value="1"> IT/Service<br>
+          <input type="radio" name="industry" value="2"> Retail<br>
+          <input type="radio" name="industry" value="5"> Manufacturing<br>
+          <input type="radio" name="industry" value="8"> Agriculture<br>
+               </div>
+                        <div id="question3">
+  <p>What is your average daily water usage in facility?</p>
+          <input type="radio" name="facility" value="2000"> Less than 1000 L<br>
+          <input type="radio" name="facility" value="5000"> 1000–5000 L<br>
+          <input type="radio" name="facility" value="10000"> 5000–10000 L<br>
+          <input type="radio" name="facility" value="20000"> More than 10000 L<br>
+          </div>   
+                    </div>     
+          
+                        <div id="question4">
+          <p>What is your production scale?</p>
+          <input type="radio" name="production" value="5000"> Small<br>
+          <input type="radio" name="production" value="20000"> Medium<br>
+          <input type="radio" name="production" value="50000"> Large<br>
+         </div>
+                        <br>
+                        <div id="question5">
+          <p>Do you recycle or reuse wastewater?</p>
+          <input type="radio" name="recycle" value="0.7"> Regularly (-30%)<br>
+          <input type="radio" name="recycle" value="0.85"> Occasionally (-15%)<br>
+          <input type="radio" name="recycle" value="1"> Never<br>
+           <br>
+                        </div>
+                        <br>
+                        <div id="question6">
+          <p>Do you have rainwater harvesting?</p>
+          <input type="radio" name="harvest" value="-5000"> Yes, fully<br>
+          <input type="radio" name="harvest" value="-2500"> Yes, partial<br>
+          <input type="radio" name="harvest" value="0"> No<br>
+           <br>
+                        </div>  
+                      
+                
+                    
+                        <div id="question7">
+          <p>Cooling systems (air conditioning, boilers, data centers)?</p>
+          <input type="radio" name="cooling" value="0"> None<br>
+          <input type="radio" name="cooling" value="2000"> Small<br>
+          <input type="radio" name="cooling" value="10000"> Large<br>
+        </div>
+                        <br>
+                        <div id="question8">
+          <p>How often is cleaning & maintenance done?</p>
+          <input type="radio" name="cleaning" value="2000"> Weekly<br>
+          <input type="radio" name="cleaning" value="8000"> Daily<br>
+        </div>
+                        <br>
+                        <div id="question9">
+          <p>Energy production (steam/boiler use)?</p>
+          <input type="radio" name="energy" value="0"> None<br>
+          <input type="radio" name="energy" value="5000"> Small<br>
+          <input type="radio" name="energy" value="15000"> Large<br>
+        <br>
+                        </div>    
+                       
+                
+                        <div id="question10">
+          <p>Does your business provide food/cafeteria services?</p>
+          <input type="radio" name="canteen" value="0"> None<br>
+          <input type="radio" name="canteen" value="3000"> Small cafeteria<br>
+          <input type="radio" name="canteen" value="10000"> Large cafeteria<br>
+         </div>
+                        <br>
+                        <div id="question11">
+
+          <p>Irrigation/landscaping for business premises?</p>
+          <input type="radio" name="irrigation" value="0"> None<br>
+          <input type="radio" name="irrigation" value="2000"> Occasionally<br>
+          <input type="radio" name="irrigation" value="5000"> Regularly<br>
+       
+                        </div>
+                        <br>
+                        <div id="question12">
+
+          <p>Car washing / vehicle maintenance?</p>
+          <input type="radio" name="vehicles" value="0"> None<br>
+          <input type="radio" name="vehicles" value="1000"> Occasionally<br>
+          <input type="radio" name="vehicles" value="3000"> Regularly<br>
+          <br>
+          <div id="btn">
+            <button onclick="calculateBusiness()">Submit</button>
+          </div>
+                        </div>    
+                    </div>    
+                </section>
+            </div>
+            
+  <script src="main.js"></script>
+ <script>
+    function calculateBusiness() {
+      let emp = parseInt(document.querySelector("input[name='employees']:checked")?.value || 0);
+      let industry = parseFloat(document.querySelector("input[name='industry']:checked")?.value || 1);
+      let facility = parseInt(document.querySelector("input[name='facility']:checked")?.value || 0);
+      let production = parseInt(document.querySelector("input[name='production']:checked")?.value || 0);
+      let recycle = parseFloat(document.querySelector("input[name='recycle']:checked")?.value || 1);
+      let harvest = parseInt(document.querySelector("input[name='harvest']:checked")?.value || 0);
+      let cooling = parseInt(document.querySelector("input[name='cooling']:checked")?.value || 0);
+      let cleaning = parseInt(document.querySelector("input[name='cleaning']:checked")?.value || 0);
+      let energy = parseInt(document.querySelector("input[name='energy']:checked")?.value || 0);
+      let canteen = parseInt(document.querySelector("input[name='canteen']:checked")?.value || 0);
+      let irrigation = parseInt(document.querySelector("input[name='irrigation']:checked")?.value || 0);
+      let vehicles = parseInt(document.querySelector("input[name='vehicles']:checked")?.value || 0);
+
+      let empWater = emp * 1500;
+      let total = (empWater + facility + production + cooling + cleaning + energy + canteen + irrigation + vehicles);
+      total = total * industry;
+      total = total * recycle;
+      total = total + harvest;
+
+      window.location.href = "business-result.html?result=" + total;
+    }
+  </script>
+<a href="index.html" class="back">← Back to Home page</a>
+</body>
+</html>

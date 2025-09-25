@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Result</title>
+  <link rel="stylesheet" href="bussiness.css" type="text/css">
+</head>
+<body>
+  <div id="resultcontainer">
+    <h2>Your Business Water Footprint Result</h2>
+    <p>Total: <span id="bizResult"></span> litres/month</p>
+    <a href="bussiness.html" class="back">← Back to Calculator</a>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const total = urlParams.get("result");
+    document.getElementById("bizResult").textContent = total ? parseInt(total).toLocaleString() : "0";
+  </script>
+</body>
+</html>

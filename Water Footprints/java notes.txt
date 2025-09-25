@@ -1,0 +1,89 @@
+Greek forGreek
+static- maintains a copy
+void-empty(no data type)
+main -one of the main 
+String- converting everything to main
+
+ types:
+public,private,protected,default
+
+clasa node{
+  int data;
+ mode next;
+}
+print types:
+print, println, printf
+data type
+user:    premittive:
+         Byte
+
+short:?
+char c=sc.next().charAt(0);
+for age keep byte
+
+You are developing a Student Information Management System for a school or university. This system allows administrators or teachers to enter and display the details of students easily. Each student has specific attributes, including their name, age, CGPA, and grade. The system will print these details in a user-friendly format when the information is entered. In this scenario, the program prompts the user to input the student's details: name (string), age (integer), CGPA (float), and grade (character). After collecting this information, the program will display the details in a structured format. The CGPA must be formatted to two decimal places to ensure readability and accuracy.
+
+ans:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String name=sc.nextLine();
+        byte age=sc.nextByte();
+        double cgpa=sc.nextDouble();
+        sc.nextLine();
+        char grade=sc.nextLine().charAt(0);
+        int temp=(int)(cgpa*100);//downcasting
+        cgpa=(double)temp/100;//upcasting
+        System.out.println("Name: "+ name);
+        System.out.println("Age: "+ age);
+        System.out.println("CGPA: "+ cgpa);
+        System.out.println("Grade: "+ grade);
+        sc.close();
+        
+    }
+}
+
+this gives if input8.6467 output as 8.65 but if want 8.64 use above one
+
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String name=sc.nextLine();
+        byte age=sc.nextByte();
+        double cgpa=sc.nextDouble();
+        sc.nextLine();
+        char grade=sc.nextLine().charAt(0);
+        System.out.println("Name: "+ name);
+        System.out.println("Age: "+ age);
+        (//System.out.printf("CGPA: "+ "%.2f\n",cgpa);// 
+        System.out.println("Grade: "+ grade);
+        sc.close();
+        
+    }
+}
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        char C = sc.next().toUpperCae().charAt(0);
+         if(C>='A' && C<='Z'){
+            if (C='A'||C='E'||C='I'||C='O'||C='U') {
+                System.out.println("Vowel");
+            } else {
+                System.out.println("Consonant");
+            }
+        } else {
+            System.out.println("Other symbol");
+        }
+
+        sc.close();
+    }
+}
+for reverse

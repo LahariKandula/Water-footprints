@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: antiquewhite;
+  color: #333;
+}
+
+#webtop {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 0 40px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+}
+
+#webtop img {
+  width: 200px;
+}
+
+#webtop ul {
+  list-style-type: none;
+}
+
+#webtop li {
+  display: inline-block;
+  margin-left: 30px;
+  font-size: 18px;
+}
+
+#webtop li a {
+  text-decoration: none;
+  color: #4070f4;
+  font-weight: 500;
+}
+
+#webtop li a:hover {
+  color: chocolate;
+}
+
+.resources {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.resources h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #4070f4;
+}
+
+.resources p {
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+.resource-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #4070f4;
+}
+
+.card p {
+  font-size: 15px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.card a {
+  display: inline-block;
+  text-decoration: none;
+  background: #4070f4;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.card a:hover {
+  background: black;
+}
+
+footer {
+  margin-top: 40px;
+  background: #4070f4;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 16px;
+}
